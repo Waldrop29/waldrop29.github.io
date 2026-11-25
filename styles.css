@@ -1,0 +1,222 @@
+:root {
+    --ink: #172033;
+    --muted: #667085;
+    --navy: #18253d;
+    --blue: #2563eb;
+    --line: #e4e7ec;
+    --surface: #ffffff;
+    --wash: #f5f7fb;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    padding: 64px 24px;
+    color: var(--ink);
+    background:
+        radial-gradient(circle at top left, rgba(37, 99, 235, 0.12), transparent 28rem),
+        linear-gradient(135deg, #f8fafc 0%, #eef3fb 100%);
+    font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+body > * {
+    width: min(1120px, 100%);
+    margin-inline: auto;
+}
+
+h1 {
+    margin: 0 0 10px;
+    font-size: clamp(2.25rem, 6vw, 4.5rem);
+    line-height: 1;
+    letter-spacing: -0.055em;
+}
+
+body > p {
+    max-width: 720px;
+    margin: 0 0 12px;
+    color: var(--muted);
+    font-size: clamp(1rem, 2vw, 1.125rem);
+    line-height: 1.7;
+}
+
+body > sub {
+    display: block;
+    margin-bottom: 32px;
+    color: #98a2b3;
+    font-size: 0.78rem;
+}
+
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid rgba(228, 231, 236, 0.9);
+    border-radius: 18px;
+    box-shadow: 0 20px 50px rgba(24, 37, 61, 0.10);
+}
+
+th,
+td {
+    padding: 20px 22px;
+    text-align: left;
+    vertical-align: middle;
+}
+
+thead {
+    background: var(--navy);
+    color: #ffffff;
+}
+
+th {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+th:first-child {
+    border-radius: 17px 0 0;
+}
+
+th:last-child {
+    border-radius: 0 17px 0 0;
+}
+
+tbody tr {
+    transition: background-color 150ms ease, transform 150ms ease;
+}
+
+tbody tr:not(:last-child) td {
+    border-bottom: 1px solid var(--line);
+}
+
+tbody tr:hover {
+    background: var(--wash);
+}
+
+tbody td:first-child {
+    width: 52%;
+    font-weight: 700;
+    line-height: 1.55;
+}
+
+tbody td:not(:first-child) {
+    width: 24%;
+}
+
+hr {
+    height: 1px;
+    margin: 10px 0;
+    border: 0;
+    background: var(--line);
+}
+
+td hr + text,
+td hr ~ * {
+    font-weight: 400;
+}
+
+a {
+    color: var(--blue);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+a:hover {
+    color: #1d4ed8;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+}
+
+a:focus-visible {
+    border-radius: 4px;
+    outline: 3px solid rgba(37, 99, 235, 0.28);
+    outline-offset: 4px;
+}
+
+@media (max-width: 720px) {
+    body {
+        padding: 36px 16px;
+    }
+
+    table,
+    tbody,
+    tr,
+    td {
+        display: block;
+        width: 100%;
+    }
+
+    thead {
+        display: none;
+    }
+
+    table {
+        border: 0;
+        background: transparent;
+        box-shadow: none;
+    }
+
+    tbody tr {
+        margin-bottom: 16px;
+        overflow: hidden;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        box-shadow: 0 10px 28px rgba(24, 37, 61, 0.08);
+    }
+
+    tbody td,
+    tbody td:first-child,
+    tbody td:not(:first-child) {
+        width: 100%;
+        padding: 14px 18px;
+    }
+
+    tbody td:first-child {
+        padding-top: 18px;
+        background: var(--navy);
+        color: #ffffff;
+    }
+
+    tbody tr:not(:last-child) td {
+        border-bottom: 0;
+    }
+
+    tbody td:not(:first-child) {
+        border-top: 1px solid var(--line);
+    }
+
+    tbody td:not(:first-child)::before {
+        display: block;
+        margin-bottom: 5px;
+        color: var(--muted);
+        font-size: 0.72rem;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+    }
+
+    tbody td:nth-child(2)::before {
+        content: "Page";
+    }
+
+    tbody td:nth-child(3)::before {
+        content: "Repository";
+    }
+
+    hr {
+        background: rgba(255, 255, 255, 0.18);
+    }
+}
